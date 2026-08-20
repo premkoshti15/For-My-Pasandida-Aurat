@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sanskruti ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Orbitron:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    font-family: "Poppins", sans-serif;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 20, 120, .28), transparent 30%),
+        radial-gradient(circle at 85% 25%, rgba(70, 190, 255, .25), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(255, 0, 130, .18), transparent 35%),
+        #030307;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    left: -250px;
+    top: -250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 20, 130, .30), transparent 65%);
+    filter: blur(60px);
+    animation: pinkGlow 8s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    right: -280px;
+    bottom: -250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(50, 190, 255, .27), transparent 65%);
+    filter: blur(65px);
+    animation: blueGlow 9s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* ================= LOCK SCREEN ================= */
+
+.lock-screen {
+    position: relative;
+    z-index: 10;
+    width: min(92%, 470px);
+    margin: 35px auto;
+    padding: 42px 25px;
+    text-align: center;
+    border-radius: 34px;
+    border: 1px solid rgba(255,255,255,.13);
+    background: rgba(0,0,0,.68);
+    backdrop-filter: blur(28px);
+
+    box-shadow:
+        0 0 70px rgba(255,20,130,.15),
+        0 0 90px rgba(40,190,255,.08),
+        inset 0 0 40px rgba(255,255,255,.025);
+
+    animation: screenIn 1s ease;
+}
+
+.lock-icon {
+    width: 100px;
+    height: 100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 48px;
+
+    background: linear-gradient(
+        135deg,
+        #ff1683,
+        #ff4ca5,
+        #48cfff
+    );
+
+    box-shadow:
+        0 0 35px rgba(255,20,130,.55),
+        0 0 65px rgba(50,200,255,.25);
+
+    animation: floatIcon 3s ease-in-out infinite;
+}
+
+.lock-title {
+    margin-top: 20px;
+    font-family: "Dancing Script", cursive;
+    font-size: 44px;
+    text-shadow: 0 0 20px rgba(255,50,150,.55);
+}
+
+.lock-name {
+    margin-top: 3px;
+    font-family: "Dancing Script", cursive;
+    font-size: 31px;
+
+    background: linear-gradient(
+        90deg,
+        #ff4b9a,
+        #ff8fc5,
+        #66dcff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.lock-subtitle {
+    margin-top: 12px;
+    color: rgba(255,255,255,.65);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pin-title {
+    margin-top: 23px;
+    margin-bottom: 12px;
+    color: #62d9ff;
+    font-family: "Orbitron", sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.pin-display {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.pin-display span {
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255,50,160,.65);
+    border-radius: 50%;
+    transition: .25s ease;
+}
+
+.pin-display span.filled {
+    background: #ff1683;
+    border-color: #ff1683;
+    box-shadow: 0 0 18px #ff1683;
+    transform: scale(1.15);
+}
+
+.keypad {
+    width: 245px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+}
+
+.keypad button {
+    height: 48px;
+    border: 1px solid rgba(90,210,255,.16);
+    border-radius: 15px;
+    background: rgba(255,255,255,.045);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.keypad button:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(255,20,130,.2),
+        rgba(40,190,255,.16)
+    );
+
+    box-shadow: 0 0 20px rgba(255,30,150,.2);
+}
+
+.keypad button:active {
+    transform: scale(.88);
+}
+
+.empty {
+    visibility: hidden;
+}
+
+.delete {
+    color: #ff6eae !important;
+}
+
+.unlock-button {
+    margin-top: 20px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        100deg,
+        #ff087d,
+        #e926a7,
+        #43cfff
+    );
+
+    background-size: 200% 200%;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 0 25px rgba(255,20,130,.3);
+
+    animation: buttonGradient 4s ease infinite;
+    transition: .3s ease;
+}
+
+.unlock-button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 38px rgba(255,30,150,.55);
+}
+
+.error {
+    min-height: 18px;
+    margin-top: 10px;
+    color: #ff6ea9;
+    font-size: 11px;
+}
+
+/* ================= SURPRISE ================= */
+
+#surprise {
+    display: none;
+    width: 100%;
+    animation: revealPage 1.4s ease;
+}
+
+.love-page {
+    position: relative;
+    width: min(94%, 940px);
+    margin: 35px auto;
+    padding: 68px 50px;
+    overflow: hidden;
+    border-radius: 42px;
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.065),
+        rgba(255,0,130,.025),
+        rgba(0,150,255,.025)
+    );
+
+    backdrop-filter: blur(30px);
+
+    box-shadow:
+        0 0 85px rgba(255,0,130,.13),
+        0 0 110px rgba(0,170,255,.07),
+        inset 0 0 70px rgba(255,255,255,.015);
+}
+
+.love-page::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 33px;
+    border: 1px solid rgba(255,30,150,.10);
+    pointer-events: none;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #62d9ff;
+    font-family: "Orbitron", sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(70,210,255,.6);
+}
+
+.hero-title {
+    margin-top: 16px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(48px,9vw,88px);
+    font-weight: 500;
+    line-height: .9;
+}
+
+.hero-title .name {
+    display: block;
+    margin-top: 12px;
+
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(58px,10vw,94px);
+
+    background: linear-gradient(
+        90deg,
+        #ff1990,
+        #ff7bbd,
+        #65dfff,
+        #ff1990
+    );
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: textGradient 5s linear infinite;
+}
+
+.wife {
+    display: block;
+    margin-top: 18px;
+
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: 600;
+
+    color: #ffb4d8;
+
+    text-shadow:
+        0 0 12px rgba(255,70,160,.5),
+        0 0 25px rgba(90,210,255,.2);
+
+    animation: wifeGlow 2.5s ease-in-out infinite alternate;
+}
+
+.hero-line {
+    width: 95px;
+    height: 1px;
+    margin: 30px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ff1990,
+        #60d9ff,
+        transparent
+    );
+
+    box-shadow: 0 0 15px rgba(255,30,150,.5);
+}
+
+.hero-description {
+    max-width: 650px;
+    margin: auto;
+
+    color: rgba(255,255,255,.65);
+
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.hero-description strong {
+    color: #ff83bd;
+}
+
+/* ================= NAME CARD ================= */
+
+.name-card {
+    max-width: 700px;
+    margin: 35px auto 0;
+    padding: 25px 20px;
+    text-align: center;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,20,140,.07),
+        rgba(40,190,255,.06)
+    );
+
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.name-card-small {
+    color: #65dcff;
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.name-card-big {
+    margin-top: 7px;
+
+    font-family: "Dancing Script", cursive;
+    font-size: 43px;
+
+    background: linear-gradient(
+        90deg,
+        #ff479e,
+        #ff9acb,
+        #64dcff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.name-card-text {
+    margin-top: 7px;
+    color: rgba(255,255,255,.4);
+    font-size: 11px;
+}
+
+/* ================= HEART ================= */
+
+.heart-zone {
+    margin: 50px auto 25px;
+    text-align: center;
+}
+
+.main-heart {
+    position: relative;
+
+    width: 130px;
+    height: 130px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 65px;
+    cursor: pointer;
+
+    background: radial-gradient(
+        circle,
+        rgba(255,20,130,.23),
+        rgba(40,180,255,.05),
+        transparent 70%
+    );
+
+    border: 1px solid rgba(255,80,170,.38);
+
+    box-shadow:
+        0 0 35px rgba(255,0,130,.4),
+        0 0 75px rgba(30,190,255,.13),
+        inset 0 0 30px rgba(255,255,255,.03);
+
+    animation: elegantHeartbeat 2s infinite;
+    transition: .3s ease;
+}
+
+.main-heart::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 1px solid rgba(90,210,255,.27);
+    animation: ringPulse 2.5s infinite;
+}
+
+.main-heart::after {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,20,140,.13);
+    animation: ringPulse 3s infinite;
+}
+
+.main-heart:hover {
+    transform: scale(1.1);
+
+    box-shadow:
+        0 0 50px rgba(255,0,130,.65),
+        0 0 90px rgba(30,190,255,.25);
+}
+
+.main-heart:active {
+    transform: scale(.86);
+}
+
+.tap-heart {
+    margin-top: 18px;
+    color: #60d8ff;
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    opacity: .65;
+}
+
+/* ================= LETTER ================= */
+
+.letter {
+    position: relative;
+
+    max-width: 750px;
+    margin: 42px auto 0;
+
+    padding: 44px 40px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,0,130,.065),
+        rgba(50,190,255,.045),
+        rgba(255,255,255,.025)
+    );
+
+    border: 1px solid rgba(255,255,255,.09);
+}
+
+.letter::after {
+    content: "♡";
+    position: absolute;
+    right: 25px;
+    top: 8px;
+
+    color: rgba(80,210,255,.08);
+
+    font-size: 80px;
+    font-family: "Dancing Script", cursive;
+}
+
+.letter-label {
+    color: #55d7ff;
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.letter-title {
+    font-family: "Dancing Script", cursive;
+    font-size: 43px;
+    color: #ff83b9;
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 0 15px rgba(255,30,150,.25);
+}
+
+.letter-text {
+    font-family: "Playfair Display", serif;
+    color: rgba(255,255,255,.78);
+    font-size: 20px;
+    line-height: 1.85;
+}
+
+.letter-text strong {
+    color: #65dcff;
+    font-weight: 600;
+
+    text-shadow:
+        0 0 10px rgba(70,210,255,.25);
+}
+
+/* ================= SANSKRUTI SECTION ================= */
+
+.sanskruti-section {
+    max-width: 750px;
+    margin: 28px auto 0;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,20,130,.08),
+        rgba(40,190,255,.07)
+    );
+
+    border: 1px solid rgba(255,255,255,.09);
+
+    box-shadow:
+        inset 0 0 40px rgba(255,255,255,.015);
+}
+
+.sanskruti-label {
+    color: #62d9ff;
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.sanskruti-title {
+    margin-top: 10px;
+
+    font-family: "Dancing Script", cursive;
+    font-size: 46px;
+
+    background: linear-gradient(
+        90deg,
+        #ff3c98,
+        #ff94c9,
+        #63dcff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.sanskruti-text {
+    max-width: 580px;
+    margin: 12px auto 0;
+
+    color: rgba(255,255,255,.58);
+
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* ================= MEMORY ================= */
+
+.memory-card {
+    max-width: 750px;
+    margin: 25px auto 0;
+    padding: 10px;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,20,140,.1),
+        rgba(40,190,255,.08)
+    );
+
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.memory-inner {
+    min-height: 180px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,20,130,.08),
+        rgba(30,160,255,.07)
+    );
+}
+
+.memory-icon {
+    font-size: 38px;
+
+    filter:
+        drop-shadow(
+            0 0 12px
+            rgba(255,50,150,.5)
+        );
+}
+
+.memory-text {
+    margin-top: 8px;
+    color: #5edbff;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* ================= PROMISES ================= */
+
+.promises {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+
+    max-width: 750px;
+    margin: 25px auto 0;
+}
+
+.promise {
+    position: relative;
+    padding: 26px 13px;
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,20,140,.065),
+        rgba(40,190,255,.045)
+    );
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    transition: .35s ease;
+}
+
+.promise:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(255,50,160,.25);
+
+    box-shadow:
+        0 10px 35px
+        rgba(255,20,140,.1);
+}
+
+.promise-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.promise-title {
+    font-family: "Dancing Script", cursive;
+    font-size: 26px;
+    color: #ff8fbd;
+}
+
+.promise-text {
+    margin-top: 5px;
+    color: rgba(255,255,255,.42);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+/* ================= SIGNATURE ================= */
+
+.signature {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.signature-line {
+    width: 60px;
+    height: 1px;
+    margin: 0 auto 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff1683,
+            #5ddcff
+        );
+}
+
+.signature-text {
+    font-family: "Dancing Script", cursive;
+    font-size: 35px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff6eac,
+            #67dcff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.signature-small {
+    margin-top: 7px;
+    color: rgba(255,255,255,.3);
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 7px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ================= BUTTON ================= */
+
+.more-love {
+    display: block;
+
+    margin: 28px auto 0;
+
+    padding: 14px 27px;
+
+    border:
+        1px solid
+        rgba(70,210,255,.22);
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(255,20,130,.08),
+            rgba(50,190,255,.08)
+        );
+
+    color: #72dcff;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.more-love:hover {
+    color: white;
+
+    border-color:
+        rgba(255,30,150,.4);
+
+    box-shadow:
+        0 0 25px
+        rgba(255,20,140,.18);
+
+    transform: scale(1.05);
+}
+
+/* ================= M S SHOWER ================= */
+
+.ms-love {
+    position: fixed;
+
+    top: -70px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    font-family: "Dancing Script", cursive;
+
+    font-size: 29px;
+    font-weight: 700;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff1683,
+            #ff8ec2,
+            #63dcff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    filter:
+        drop-shadow(
+            0 0 8px
+            rgba(255,30,150,.8)
+        );
+
+    animation:
+        msFall 4.5s linear forwards;
+}
+
+/* ================= FLOATING HEARTS ================= */
+
+.heart {
+    position: fixed;
+    bottom: -60px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    animation:
+        floatHeart linear forwards;
+}
+
+/* ================= SPARKLES ================= */
+
+.sparkle {
+    position: fixed;
+
+    width: 3px;
+    height: 3px;
+
+    z-index: 2;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 18px #62d9ff;
+
+    pointer-events: none;
+
+    animation:
+        sparkle 2.5s infinite;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes pinkGlow {
+    from {
+        transform: translate(0,0) scale(1);
+    }
+
+    to {
+        transform: translate(120px,80px) scale(1.2);
+    }
+}
+
+@keyframes blueGlow {
+    from {
+        transform: translate(0,0) scale(1);
+    }
+
+    to {
+        transform: translate(-100px,-80px) scale(1.25);
+    }
+}
+
+@keyframes buttonGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes textGradient {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 250% center;
+    }
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floatIcon {
+    0%,100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+@keyframes revealPage {
+    from {
+        opacity: 0;
+        transform: scale(.92) translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes elegantHeartbeat {
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes ringPulse {
+    0% {
+        transform: scale(.9);
+        opacity: .7;
+    }
+
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes msFall {
+    0% {
+        transform:
+            translateY(-70px)
+            rotate(-15deg)
+            scale(.7);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform:
+            translateY(50vh)
+            rotate(15deg)
+            scale(1.1);
+    }
+
+    100% {
+        transform:
+            translateY(115vh)
+            rotate(-20deg)
+            scale(.85);
+
+        opacity: 0;
+    }
+}
+
+@keyframes sparkle {
+    0%,100% {
+        opacity: .15;
+        transform: scale(.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.6);
+    }
+}
+
+@keyframes wrongShake {
+    0%,100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-8px);
+    }
+
+    40% {
+        transform: translateX(8px);
+    }
+
+    60% {
+        transform: translateX(-6px);
+    }
+
+    80% {
+        transform: translateX(6px);
+    }
+}
+
+@keyframes wifeGlow {
+    from {
+        opacity: .75;
+        transform: scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 650px) {
+
+    .lock-screen {
+        margin-top: 20px;
+    }
+
+    .love-page {
+        width: 94%;
+        margin: 18px auto;
+        padding: 45px 20px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+    }
+
+    .letter {
+        margin-top: 30px;
+        padding: 30px 22px;
+    }
+
+    .letter-text {
+        font-size: 18px;
+    }
+
+    .sanskruti-section {
+        margin-top: 22px;
+        padding: 28px 18px;
+    }
+
+    .promises {
+        grid-template-columns: 1fr;
+    }
+
+    .promise {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .lock-screen {
+        padding: 30px 18px;
+    }
+
+    .lock-title {
+        font-size: 36px;
+    }
+
+    .love-page {
+        padding: 38px 16px;
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+
+    .hero-title .name {
+        font-size: 62px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     LOCK SCREEN
+===================================================== -->
+
+<div class="lock-screen" id="lockScreen">
+
+    <div class="lock-icon">
+        💌
+    </div>
+
+    <h1 class="lock-title">
+        A Secret For You
+    </h1>
+
+    <div class="lock-name">
+        Sanskruti ♡
+    </div>
+
+    <p class="lock-subtitle">
+        Someone who loves you left
+        <br>
+        a little piece of their heart here... 🥹
+    </p>
+
+    <p class="pin-title">
+        Enter your secret code
+    </p>
+
+    <div class="pin-display" id="pinDisplay">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="keypad">
+
+        <button onclick="pressKey('1')">1</button>
+        <button onclick="pressKey('2')">2</button>
+        <button onclick="pressKey('3')">3</button>
+
+        <button onclick="pressKey('4')">4</button>
+        <button onclick="pressKey('5')">5</button>
+        <button onclick="pressKey('6')">6</button>
+
+        <button onclick="pressKey('7')">7</button>
+        <button onclick="pressKey('8')">8</button>
+        <button onclick="pressKey('9')">9</button>
+
+        <button class="empty"></button>
+
+        <button onclick="pressKey('0')">0</button>
+
+        <button class="delete" onclick="deleteKey()">
+            ⌫
+        </button>
+
+    </div>
+
+    <button class="unlock-button" onclick="unlock()">
+        ❤️ Open My Surprise
+    </button>
+
+    <div class="error" id="error"></div>
+
+</div>
+
+
+<!-- =====================================================
+     SURPRISE
+===================================================== -->
+
+<div id="surprise">
+
+    <main class="love-page">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                A little universe made for one special girl
+            </div>
+
+            <h1 class="hero-title">
+
+                For
+
+                <span class="name">
+                    Sanskruti
+                </span>
+
+                <span class="wife">
+                    (My Wife 🎀)
+                </span>
+
+            </h1>
+
+            <div class="hero-line"></div>
+
+            <p class="hero-description">
+
+                If I could turn every beautiful feeling
+                I have for you into one little place...
+
+                <br>
+
+                <strong>
+                    it would look something like this. ✨
+                </strong>
+
+            </p>
+
+        </section>
+
+
+        <!-- NAME -->
+
+        <section class="name-card">
+
+            <div class="name-card-small">
+                THIS LITTLE SPACE BELONGS TO
+            </div>
+
+            <div class="name-card-big">
+                Sanskruti ♡
+            </div>
+
+            <div class="name-card-text">
+                because some names simply deserve
+                their own little universe.
+            </div>
+
+        </section>
+
+
+        <!-- HEART -->
+
+        <section class="heart-zone">
+
+            <div
+                class="main-heart"
+                onclick="specialLove()"
+                title="Tap the heart"
+            >
+                ❤️
+            </div>
+
+            <div class="tap-heart">
+                TAP THE HEART, SANSKRUTI
+            </div>
+
+        </section>
+
+
+        <!-- LETTER -->
+
+        <section class="letter">
+
+            <div class="letter-label">
+                A LETTER FOR MY WIFE
+            </div>
+
+            <h2 class="letter-title">
+                My beautiful Sanskruti,
+            </h2>
+
+            <p class="letter-text">
+
+                I don't think words will ever be enough
+                to explain how special you are to me.
+
+                <br><br>
+
+                There is something about you that makes
+                ordinary moments feel a little more
+                beautiful.
+
+                <br><br>
+
+                Your smile.
+
+                Your laugh.
+
+                The little things you do without even
+                realizing how adorable they are.
+
+                <br><br>
+
+                And somehow, out of all the people in
+                this huge world, I get to call you
+                <strong>my wife.</strong>
+
+                <br><br>
+
+                That's something I will always be
+                grateful for.
+
+                <br><br>
+
+                So whenever you're having a bad day,
+                feeling tired, or simply need a reminder...
+
+                remember this:
+
+                <br><br>
+
+                <strong>
+                    You are loved.
+                </strong>
+
+                <br>
+
+                <strong>
+                    You are appreciated.
+                </strong>
+
+                <br>
+
+                <strong>
+                    You are my favorite person.
+                </strong>
+
+                <br><br>
+
+                And most importantly...
+
+                <br>
+
+                <strong>
+                    You are my Sanskruti. ❤️
+                </strong>
+
+            </p>
+
+        </section>
+
+
+        <!-- SPECIAL SECTION -->
+
+        <section class="sanskruti-section">
+
+            <div class="sanskruti-label">
+                WHY YOU ARE DIFFERENT
+            </div>
+
+            <div class="sanskruti-title">
+                Sanskruti ✨
+            </div>
+
+            <p class="sanskruti-text">
+
+                Your name isn't just a name to me anymore.
+
+                <br><br>
+
+                It's a smile.
+
+                It's a memory.
+
+                It's a notification that secretly makes
+                my day better.
+
+                It's someone I want to see happy.
+
+                <br><br>
+
+                And if this tiny website can make you
+                smile for even a few seconds...
+
+                then it was completely worth making. 🩷
+
+            </p>
+
+        </section>
+
+
+        <!-- MEMORY -->
+
+        <section class="memory-card">
+
+            <div class="memory-inner">
+
+                <div class="memory-icon">
+                    🌹
+                </div>
+
+                <div class="memory-text">
+                    OUR LITTLE CORNER
+                </div>
+
+                <div
+                    style="
+                    margin-top:9px;
+                    color:rgba(255,255,255,.32);
+                    font-size:10px;
+                    "
+                >
+                    More beautiful memories are waiting...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROMISES -->
+
+        <section class="promises">
+
+            <div class="promise">
+
+                <div class="promise-icon">
+                    🌙
+                </div>
+
+                <div class="promise-title">
+                    Always
+                </div>
+
+                <div class="promise-text">
+                    Through the good days,
+                    weird days and everything between.
+                </div>
+
+            </div>
+
+
+            <div class="promise">
+
+                <div class="promise-icon">
+                    🌷
+                </div>
+
+                <div class="promise-title">
+                    Cherished
+                </div>
+
+                <div class="promise-text">
+                    Every little moment with
+                    you matters.
+                </div>
+
+            </div>
+
+
+            <div class="promise">
+
+                <div class="promise-icon">
+                    ✨
+                </div>
+
+                <div class="promise-title">
+                    Together
+                </div>
+
+                <div class="promise-text">
+                    More laughs, memories
+                    and beautiful moments ahead.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SIGNATURE -->
+
+        <section class="signature">
+
+            <div class="signature-line"></div>
+
+            <div class="signature-text">
+                Made with love for Sanskruti ❤️
+            </div>
+
+            <div class="signature-small">
+                My Wife • My Favorite Person • My Home
+            </div>
+
+        </section>
+
+
+        <!-- FINAL BUTTON -->
+
+        <button class="more-love" onclick="moreLove()">
+            ✨ ONE MORE LITTLE SURPRISE...
+        </button>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   PIN
+===================================================== */
+
+let enteredPin = "";
+
+const correctPin = "196";
+
+
+function pressKey(number) {
+
+    if (enteredPin.length >= 3) {
+        return;
+    }
+
+    enteredPin += number;
+
+    updatePinDisplay();
+
+    if (enteredPin.length === 3) {
+
+        setTimeout(() => {
+            validatePin();
+        }, 250);
+
+    }
+}
+
+
+function deleteKey() {
+
+    enteredPin =
+        enteredPin.slice(0, -1);
+
+    updatePinDisplay();
+
+    clearError();
+}
+
+
+function updatePinDisplay() {
+
+    const dots =
+        document.querySelectorAll(
+            "#pinDisplay span"
+        );
+
+    dots.forEach((dot, index) => {
+
+        if (index < enteredPin.length) {
+
+            dot.classList.add("filled");
+
+        } else {
+
+            dot.classList.remove("filled");
+
+        }
+
+    });
+}
+
+
+function validatePin() {
+
+    if (enteredPin === correctPin) {
+
+        unlock();
+
+    } else {
+
+        wrongPassword();
+
+    }
+}
+
+
+function wrongPassword() {
+
+    const error =
+        document.getElementById("error");
+
+    error.innerText =
+        "Hmm... that's not it, Sanskruti 💕";
+
+    const keypad =
+        document.querySelector(".keypad");
+
+    keypad.style.animation =
+        "wrongShake .4s ease";
+
+    setTimeout(() => {
+        keypad.style.animation = "";
+    }, 450);
+
+    enteredPin = "";
+
+    setTimeout(() => {
+
+        updatePinDisplay();
+
+        error.innerText = "";
+
+    }, 900);
+}
+
+
+function clearError() {
+
+    document.getElementById("error").innerText = "";
+
+}
+
+
+function unlock() {
+
+    if (enteredPin !== correctPin) {
+
+        if (enteredPin.length === 0) {
+
+            document.getElementById("error").innerText =
+                "Enter the secret code first 💕";
+
+        } else {
+
+            wrongPassword();
+
+        }
+
+        return;
+    }
+
+    document.getElementById("lockScreen").style.display =
+        "none";
+
+    document.getElementById("surprise").style.display =
+        "block";
+
+    createHearts(35);
+
+    createSparkles();
+
+}
+
+
+/* =====================================================
+   HEART SURPRISE
+===================================================== */
+
+function specialLove() {
+
+    createHearts(70);
+
+    for (let i = 0; i < 130; i++) {
+
+        setTimeout(() => {
+
+            const love =
+                document.createElement("div");
+
+            love.className = "ms-love";
+
+            love.innerText = "M 💞 S";
+
+            love.style.left =
+                Math.random() * 100 + "vw";
+
+            love.style.fontSize =
+                20 + Math.random() * 30 + "px";
+
+            love.style.animationDuration =
+                3 + Math.random() * 3 + "s";
+
+            document.body.appendChild(love);
+
+            setTimeout(() => {
+                love.remove();
+            }, 7000);
+
+        }, i * 30);
+
+    }
+}
+
+
+/* =====================================================
+   FINAL SURPRISE
+===================================================== */
+
+function moreLove() {
+
+    createHearts(90);
+
+    for (let i = 0; i < 100; i++) {
+
+        setTimeout(() => {
+
+            const love =
+                document.createElement("div");
+
+            love.className = "ms-love";
+
+            love.innerText = "M 💞 S";
+
+            love.style.left =
+                Math.random() * 100 + "vw";
+
+            love.style.fontSize =
+                18 + Math.random() * 27 + "px";
+
+            document.body.appendChild(love);
+
+            setTimeout(() => {
+                love.remove();
+            }, 6500);
+
+        }, i * 40);
+
+    }
+
+    setTimeout(() => {
+
+        alert(
+            "Sanskruti, never forget how special you are. ❤️✨"
+        );
+
+    }, 1000);
+}
+
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+function createHearts(amount) {
+
+    const emojis = [
+        "❤️",
+        "💖",
+        "💕",
+        "💗",
+        "💓",
+        "💘",
+        "💝"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+
+        setTimeout(() => {
+
+            const heart =
+                document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerText =
+                emojis[
+                    Math.floor(
+                        Math.random() *
+                        emojis.length
+                    )
+                ];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                14 + Math.random() * 25 + "px";
+
+            heart.style.animationDuration =
+                4 + Math.random() * 5 + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+
+        }, i * 60);
+
+    }
+}
+
+
+/* =====================================================
+   SPARKLES
+===================================================== */
+
+function createSparkles() {
+
+    for (let i = 0; i < 50; i++) {
+
+        const sparkle =
+            document.createElement("div");
+
+        sparkle.className = "sparkle";
+
+        sparkle.style.left =
+            Math.random() * 100 + "vw";
+
+        sparkle.style.top =
+            Math.random() * 100 + "vh";
+
+        sparkle.style.animationDelay =
+            Math.random() * 2.5 + "s";
+
+        document.body.appendChild(sparkle);
+
+    }
+}
+
+
+/* =====================================================
+   KEYBOARD SUPPORT
+===================================================== */
+
+document.addEventListener("keydown", function(event) {
+
+    if (
+        event.key >= "0" &&
+        event.key <= "9"
+    ) {
+        pressKey(event.key);
+    }
+
+    if (event.key === "Backspace") {
+        deleteKey();
+    }
+
+    if (event.key === "Enter") {
+        unlock();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
